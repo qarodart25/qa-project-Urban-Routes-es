@@ -2,7 +2,7 @@ import data
 from selenium import webdriver
 from selenium.webdriver import Keys
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support import expected_conditions
+from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
 
 
@@ -14,10 +14,14 @@ class UrbanRoutesPage:
         self.driver = driver
 
     def set_from(self, from_address):
-        self.driver.find_element(*self.from_field).send_keys(from_address)
+        WebDriverWait(self.driver,5).until(
+            EC.visibility_of_element_located(self.from_field)
+        ).send_keys(from_address)
 
     def set_to(self, to_address):
-        self.driver.find_element(*self.to_field).send_keys(to_address)
+        WebDriverWait(self.driver,5).until(
+            EC.visibility_of_element_located(self.to_field)
+        ).send_keys(to_address)
 
     def get_from(self):
         return self.driver.find_element(*self.from_field).get_property('value')
@@ -37,8 +41,8 @@ class UrbanRoutesPickerPage:
         self.driver = driver
 
     # Espera a que se cargue la sección de la página
-    def wait_for_load_picker(self):
-        WebDriverWait(self.driver, 3).until(expected_conditions.visibility_of_element_located())
+    #def wait_for_load_picker(self):
+        #WebDriverWait(self.driver, 3).until(EC.visibility_of_element_located())
 
     def click_request_taxi_button(self):
         self.driver.find_element(*self.request_taxi_button).click()
