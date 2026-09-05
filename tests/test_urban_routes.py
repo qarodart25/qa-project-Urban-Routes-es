@@ -25,13 +25,29 @@ class TestUrbanRoutes:
         assert self.routes_page.get_from() == address_from
         assert self.routes_page.get_to() == address_to
 
-        # Se crea un objeto de la clase de la sección picker type
-        # Valores habilitados por default: Flash y taxi (icono)
-        #picker_page = UrbanRoutesPickerPage(self.driver)
+    def test_2_select_comfort_tariff(self):
+        address_from = data.address_from
+        address_to = data.address_to
+        self.routes_page.set_route(address_from, address_to)
+        self.routes_page.click_request_taxi_button()
+        self.routes_page.click_comfort_icon()
 
-        # Se solicita un taxi
-        #picker_page.wait_for_load_picker()
-        #picker_page.click_request_taxi_button()
+        comfort_tariff = self.routes_page.get_comfort_assert().text
+        assert comfort_tariff == 'Comfort'
+
+    def test_3_add_phone_number(self):
+        address_from = data.address_from
+        address_to = data.address_to
+        self.routes_page.set_route(address_from, address_to)
+        self.routes_page.click_request_taxi_button()
+        self.routes_page.click_comfort_icon()
+        self.routes_page.click_pho_number_button()
+        self.routes_page.set_phone_number(data.phone_number)
+        self.routes_page.click_confirm_phone_number()
+        self.routes_page.set_code()
+        self.routes_page.click_code_button()
+        assert self.routes_page.get_phone_number_assert() == data.phone_number
+
 
     def teardown_method(self):
         self.driver.quit()
