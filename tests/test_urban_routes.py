@@ -26,27 +26,62 @@ class TestUrbanRoutes:
         assert self.routes_page.get_to() == address_to
 
     def test_2_select_comfort_tariff(self):
+        # Se pasan las direcciones del viaje
         address_from = data.address_from
         address_to = data.address_to
         self.routes_page.set_route(address_from, address_to)
+        # Se solicita un taxi
         self.routes_page.click_request_taxi_button()
+        # Se selecciona la tarifa Comfort
         self.routes_page.click_comfort_icon()
 
         comfort_tariff = self.routes_page.get_comfort_assert().text
-        assert comfort_tariff == 'Comfort'
+        assert comfort_tariff == data.tariff_type
 
     def test_3_add_phone_number(self):
+        # Se pasan las direcciones del viaje
         address_from = data.address_from
         address_to = data.address_to
         self.routes_page.set_route(address_from, address_to)
+        # Se solicita un taxi
         self.routes_page.click_request_taxi_button()
+        # Se selecciona la tarifa Comfort
         self.routes_page.click_comfort_icon()
+        # Se abre ventana para agregar telefono
         self.routes_page.click_pho_number_button()
         self.routes_page.set_phone_number(data.phone_number)
         self.routes_page.click_confirm_phone_number()
+        # Verificamos codigo
         self.routes_page.set_code()
         self.routes_page.click_code_button()
         assert self.routes_page.get_phone_number_assert() == data.phone_number
+
+    def test_4_add_credit_card(self):
+        # Se pasan las direcciones del viaje
+        address_from = data.address_from
+        address_to = data.address_to
+        self.routes_page.set_route(address_from, address_to)
+        # Se solicita un taxi
+        self.routes_page.click_request_taxi_button()
+        # Se selecciona la tarifa Comfort
+        self.routes_page.click_comfort_icon()
+        # Se abre ventana para agregar telefono
+        self.routes_page.click_pho_number_button()
+        self.routes_page.set_phone_number(data.phone_number)
+        self.routes_page.click_confirm_phone_number()
+        # Verificamos codigo
+        self.routes_page.set_code()
+        self.routes_page.click_code_button()
+        # Se abre ventana para agregar método de pago
+        self.routes_page.click_payment_method_button()
+        # Se abre ventana para agregar tarjeta de credito y se agrega tarjeta (con CVV)
+        self.routes_page.click_add_credit_card_button()
+        self.routes_page.set_credit_card_number(data.card_number)
+        self.routes_page.set_credit_card_code(data.card_code)
+        self.routes_page.click_confirm_credit_card_button()
+        assert self.routes_page.is_card_checkmark_displayed()
+
+
 
 
     def teardown_method(self):
