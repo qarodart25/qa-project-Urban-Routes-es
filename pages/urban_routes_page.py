@@ -26,6 +26,10 @@ class UrbanRoutesPage:
     comment_for_driver = (By.ID, 'comment')
     request_a_blanket = (By.CSS_SELECTOR, ".switch .switch-input + .slider")
     assert_blanket_requested = (By.CSS_SELECTOR, ".switch .switch-input")
+    ice_cream_counter = (By.CSS_SELECTOR, ".counter .counter-value")
+    ice_cream_plus_button = (By.CSS_SELECTOR, ".counter .counter-plus")
+    confirm_taxi_button = (By.CSS_SELECTOR, "button.smart-button")
+    confirm_taxi_message = (By.CSS_SELECTOR, "div.order-header-title")
 
     def __init__(self, driver):
         self.driver = driver
@@ -183,3 +187,34 @@ class UrbanRoutesPage:
         assert (
             checkbox.is_selected()
         ), "El interruptor para solicitar la manta no está activado."
+
+    def get_ice_cream_counter_plus(self):
+        return self.wait.until(
+            EC.visibility_of_element_located(self.ice_cream_plus_button)
+        )
+
+    def click_ice_cream_counter(self):
+        self.get_ice_cream_counter_plus().click()
+
+    def get_ice_cream_counter_value_assert(self):
+        return self.wait.until(
+            EC.visibility_of_element_located(self.ice_cream_counter)
+        ).text
+
+    def get_confirm_taxi_button(self):
+        return self.wait.until(
+            EC.element_to_be_clickable(self.confirm_taxi_button)
+        )
+
+    def click_confirm_taxi_button(self):
+        self.get_confirm_taxi_button().click()
+
+    def get_confirm_taxi_message(self):
+        return self.wait.until(
+            EC.visibility_of_element_located(self.confirm_taxi_message)
+        )
+
+    def get_confirm_taxi_message_assert(self):
+        message = self.get_confirm_taxi_message().text
+        return message
+

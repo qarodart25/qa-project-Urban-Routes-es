@@ -138,5 +138,73 @@ class TestUrbanRoutes:
         self.routes_page.click_blanket_switch()
         assert self.routes_page.is_blanket_switch_selected()
 
+    def test_7_request_ice_cream(self):
+        # Se pasan las direcciones del viaje
+        address_from = data.address_from
+        address_to = data.address_to
+        self.routes_page.set_route(address_from, address_to)
+        # Se solicita un taxi
+        self.routes_page.click_request_taxi_button()
+        # Se selecciona la tarifa Comfort
+        self.routes_page.click_comfort_icon()
+        # Se abre ventana para agregar telefono
+        self.routes_page.click_pho_number_button()
+        self.routes_page.set_phone_number(data.phone_number)
+        self.routes_page.click_confirm_phone_number()
+        # Verificamos codigo
+        self.routes_page.set_code()
+        self.routes_page.click_code_button()
+        # Se abre ventana para agregar método de pago
+        self.routes_page.click_payment_method_button()
+        # Se abre ventana para agregar tarjeta de credito y se agrega tarjeta (con CVV)
+        self.routes_page.click_add_credit_card_button()
+        self.routes_page.set_credit_card_number(data.card_number)
+        self.routes_page.set_credit_card_code(data.card_code)
+        self.routes_page.click_confirm_credit_card_button()
+        # Falta cerrar ventana de pagos
+        # Agregamos comentario al conductor
+        self.routes_page.set_comment_for_driver(data.message_for_driver)
+        # Solicitamos una manta y vañidamos que haya sido seleccionado
+        self.routes_page.click_blanket_switch()
+        # Solicitamos 2 helados
+        for i in range(2):
+            self.routes_page.click_ice_cream_counter()
+
+        assert self.routes_page.get_ice_cream_counter_value_assert() == data.ice_cream_number
+
+    def test_8_confirm_taxi(self):
+        # Se pasan las direcciones del viaje
+        address_from = data.address_from
+        address_to = data.address_to
+        self.routes_page.set_route(address_from, address_to)
+        # Se solicita un taxi
+        self.routes_page.click_request_taxi_button()
+        # Se selecciona la tarifa Comfort
+        self.routes_page.click_comfort_icon()
+        # Se abre ventana para agregar telefono
+        self.routes_page.click_pho_number_button()
+        self.routes_page.set_phone_number(data.phone_number)
+        self.routes_page.click_confirm_phone_number()
+        # Verificamos codigo
+        self.routes_page.set_code()
+        self.routes_page.click_code_button()
+        # Se abre ventana para agregar método de pago
+        self.routes_page.click_payment_method_button()
+        # Se abre ventana para agregar tarjeta de credito y se agrega tarjeta (con CVV)
+        self.routes_page.click_add_credit_card_button()
+        self.routes_page.set_credit_card_number(data.card_number)
+        self.routes_page.set_credit_card_code(data.card_code)
+        self.routes_page.click_confirm_credit_card_button()
+        # Falta cerrar ventana de pagos
+        # Agregamos comentario al conductor
+        self.routes_page.set_comment_for_driver(data.message_for_driver)
+        # Solicitamos una manta y vañidamos que haya sido seleccionado
+        self.routes_page.click_blanket_switch()
+        # Solicitamos 2 helados (ciclo for)
+
+        # Confirmamos el taxi y validamos el mensaje 'Buscar automóvil'
+        self.routes_page.click_confirm_taxi_button()
+        assert self.routes_page.get_confirm_taxi_message_assert() == data.search_taxi_message
+
     def teardown_method(self):
         self.driver.quit()
