@@ -23,7 +23,9 @@ class UrbanRoutesPage:
     credit_card_code = (By.XPATH, "//div[contains(@class, 'card-code-input')]/input[@id='code']")
     confirm_credit_card_button = (By.XPATH, "//button[@type='submit' and text()='Agregar']")
     credit_card_assert = (By.XPATH, "(//*[contains(@class, 'checkmark')])[2]")
-
+    comment_for_driver = (By.ID, 'comment')
+    request_a_blanket = (By.CSS_SELECTOR, ".switch .switch-input + .slider")
+    assert_blanket_requested = (By.CSS_SELECTOR, ".switch .switch-input")
 
     def __init__(self, driver):
         self.driver = driver
@@ -160,3 +162,24 @@ class UrbanRoutesPage:
             return element.is_displayed()
         except:
             return False
+
+    def set_comment_for_driver(self, comment):
+        self.wait.until(
+            EC.visibility_of_element_located(self.comment_for_driver)
+        ).send_keys(comment)
+
+    def get_blanket_switch(self):
+        return self.wait.until(
+            EC.element_to_be_clickable(self.request_a_blanket)
+        )
+
+    def click_blanket_switch(self):
+        self.get_blanket_switch().click()
+
+    def is_blanket_switch_selected(self):
+        checkbox = self.wait.until(
+            EC.visibility_of_element_located(self.assert_blanket_requested)
+        )
+        assert (
+            checkbox.is_selected()
+        ), "El interruptor para solicitar la manta no está activado."
