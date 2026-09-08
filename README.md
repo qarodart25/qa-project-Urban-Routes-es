@@ -1,8 +1,7 @@
 # Proyecto Urban Routes
-# Este proyecto realiza las pruebas end-to-end para la funcionalidad de solictar un taxi
+# Este proyecto realiza las pruebas end-to-end para la funcionalidad de solictar un taxi.
 # Se está utilizando el patrón de diseño POM, de esta forma tenemos representada cada página de la aplicación en una clase.
-# De la misma forma tenemos una clase
-# que se encarga de hacer las pruebas únicamente para la funcionalidad de esa página.
+# De la misma forma tenemos una clase que se encarga de hacer las pruebas únicamente para la funcionalidad de esa página.
 - Necesitas tener instalados los paquetes pytest y request para ejecutar las pruebas.
 - Ejecuta todas las pruebas con el comando pytest (desde consola)
 - Cada una de las pruebas tiene los argumentos requeridos para completarse
