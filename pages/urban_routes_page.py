@@ -23,6 +23,9 @@ class UrbanRoutesPage:
     credit_card_code = (By.XPATH, "//div[contains(@class, 'card-code-input')]/input[@id='code']")
     confirm_credit_card_button = (By.XPATH, "//button[@type='submit' and text()='Agregar']")
     credit_card_assert = (By.XPATH, "(//*[contains(@class, 'checkmark')])[2]")
+    #payment_close_button = (By.XPATH,"//button[@class='close-button section-close']")
+    #payment_close_button = (By.CSS_SELECTOR,".modal .section.active button.section-close")
+    payment_close_button = (By.CSS_SELECTOR,".payment-picker.open .modal button.close-button")
     comment_for_driver = (By.ID, 'comment')
     request_a_blanket = (By.CSS_SELECTOR, ".switch .switch-input + .slider")
     assert_blanket_requested = (By.CSS_SELECTOR, ".switch .switch-input")
@@ -166,6 +169,14 @@ class UrbanRoutesPage:
             return element.is_displayed()
         except:
             return False
+
+    def get_payment_close_button(self):
+        return self.wait.until(
+            EC.element_to_be_clickable(self.payment_close_button)
+        )
+
+    def click_payment_close_button(self):
+        self.get_payment_close_button().click()
 
     def set_comment_for_driver(self, comment):
         self.wait.until(
